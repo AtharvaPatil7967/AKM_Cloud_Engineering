@@ -1,0 +1,60 @@
+# Recruitment material
+/Assignment_ Self Hosted App with Kubernetes Service Discovery and Prometheus.pdf
+/confidential-recruitment/
+/recruitment-private/
+*.confidential.pdf
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+/secrets.local/
+secrets.local.*
+!secrets.local.example.*
+credentials.local.*
+*.key
+*.pem
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+/.aws/
+/.kube/
+kubeconfig
+kubeconfig.local*
+!kubeconfig.local.example*
+
+# Python and test artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Logs, temporary files and local editors
+/diagnostics.local/
+/docs/verification/
+/ENVIRONMENT_AUDIT.md
+/.agents/
+/.codex/
+/.venvs/
+/coverage.json
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+~$*
+.idea/
+.vscode/*.local.json

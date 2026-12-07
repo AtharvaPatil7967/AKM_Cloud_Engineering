@@ -1,0 +1,11 @@
+# Send only the recipe, dependency pins and Calculator source.
+**
+!Dockerfile
+!requirements.txt
+!app/
+app/**
+!app/__init__.py
+!app/calculator.py
+!app/main.py
+!app/metrics.py
+!app/schemas.py
