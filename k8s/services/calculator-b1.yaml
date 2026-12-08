@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: calculator-b1
+  namespace: team-b
+  labels:
+    app.kubernetes.io/name: calculator
+    app.kubernetes.io/instance: calculator-b1
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: calculator
+    app.kubernetes.io/instance: calculator-b1
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8000
+      targetPort: http
