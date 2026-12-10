@@ -44,7 +44,7 @@ prometheus:
   prometheusSpec:
     replicas: 1
     shards: 1
-    retention: 24h
+    retention: 6h
     retentionSize: 1500MiB
     scrapeInterval: 15s
     evaluationInterval: 30s

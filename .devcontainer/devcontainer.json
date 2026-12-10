@@ -1,6 +1,8 @@
 {
   "name": "AKM Codespaces Kind trial",
-  "image": "mcr.microsoft.com/devcontainers/base@sha256:d94c97dd9cacf183d0a6fd12a8e87b526e9e928307674ae9c94139139c0c6eae",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "remoteUser": "vscode",
   "hostRequirements": {
     "cpus": 4,
@@ -14,7 +16,7 @@
       "dockerDashComposeVersion": "none"
     }
   },
-  "postCreateCommand": "bash .devcontainer/install-tools.sh",
+  "onCreateCommand": "sudo install -d -m 0755 /run/sshd && sudo ssh-keygen -A",
   "otherPortsAttributes": {
     "onAutoForward": "ignore"
   }
