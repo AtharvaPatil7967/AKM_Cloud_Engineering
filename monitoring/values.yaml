@@ -1,0 +1,126 @@
+fullnameOverride: akm-monitoring
+
+crds:
+  enabled: true
+  upgradeJob:
+    enabled: false
+
+# This baseline observes the stack itself and reserves Calculator discovery for Phase 12.
+# Optional exporters and cluster rules would add load and require live node checks.
+defaultRules:
+  create: false
+kubeStateMetrics:
+  enabled: false
+nodeExporter:
+  enabled: false
+windowsMonitoring:
+  enabled: false
+kubernetesServiceMonitors:
+  enabled: false
+
+prometheusOperator:
+  enabled: true
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+  prometheusConfigReloader:
+    resources:
+      requests: {cpu: 10m, memory: 32Mi}
+      limits: {cpu: 100m, memory: 64Mi}
+  admissionWebhooks:
+    enabled: true
+    patch:
+      enabled: true
+      resources:
+        requests: {cpu: 25m, memory: 32Mi}
+        limits: {cpu: 100m, memory: 64Mi}
+
+prometheus:
+  enabled: true
+  serviceAccount:
+    createTokenSecret: false
+  service:
+    type: ClusterIP
+  prometheusSpec:
+    replicas: 1
+    shards: 1
+    retention: 6h
+    retentionSize: 1500MiB
+    scrapeInterval: 15s
+    evaluationInterval: 30s
+    serviceDiscoveryRole: EndpointSlice
+    serviceMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelector:
+      matchLabels:
+        release: akm-monitoring
+    serviceMonitorNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+    podMonitorNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+    probeNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+    scrapeConfigNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+    ruleNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+    ignoreNamespaceSelectors: false
+    storageSpec:
+      emptyDir:
+        sizeLimit: 2Gi
+    resources:
+      requests: {cpu: 250m, memory: 512Mi}
+      limits: {cpu: "1", memory: 1Gi}
+
+alertmanager:
+  enabled: true
+  service:
+    type: ClusterIP
+  alertmanagerSpec:
+    replicas: 1
+    retention: 24h
+    storage:
+      emptyDir:
+        sizeLimit: 256Mi
+    resources:
+      requests: {cpu: 50m, memory: 64Mi}
+      limits: {cpu: 250m, memory: 128Mi}
+
+grafana:
+  enabled: true
+  replicas: 1
+  defaultDashboardsEnabled: false
+  service:
+    type: ClusterIP
+  admin:
+    existingSecret: akm-grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  persistence:
+    enabled: false
+  automountServiceAccountToken: false
+  rbac:
+    create: false
+  testFramework:
+    enabled: false
+  sidecar:
+    dashboards:
+      enabled: false
+    datasources:
+      enabled: false
+  datasources:
+    datasources.yaml:
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          access: proxy
+          url: http://akm-monitoring-prometheus.monitoring.svc:9090
+          isDefault: true
+  resources:
+    requests: {cpu: 100m, memory: 192Mi}
+    limits: {cpu: 500m, memory: 384Mi}

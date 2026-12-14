@@ -1,0 +1,5 @@
+chart=kube-prometheus-stack
+version=94.5.0
+repository=https://prometheus-community.github.io/helm-charts
+archive=https://github.com/prometheus-community/helm-charts/releases/download/kube-prometheus-stack-94.5.0/kube-prometheus-stack-94.5.0.tgz
+sha256=e55d5d2b3293cc6724c0a7296e523570c6146ef9b0c93166665b9b52b273f16b
